@@ -1,0 +1,26 @@
+# Prompt intervention: the pairing test and the validation under every prompt style.
+seed: 0
+device: auto
+out_dir: results/intervention
+data_dir: data/VL-ICL
+tasks: [open_mi, clevr, operator_induction]
+models:
+  - {name: HuggingFaceM4/idefics2-8b, family: idefics2}
+  - {name: Qwen/Qwen2.5-VL-7B-Instruct, family: qwen2_vl, max_pixels: 200704}
+image_size: 384
+dtype: bfloat16
+max_context: 32768
+query_batch: 2
+
+pairing:
+  n_grid: [2, 4]
+  n_grid_by_task: {open_mi: [1, 2]}
+  K: 10
+  m: 50
+  top_tokens: 20
+
+validation:
+  query_max: 100
+  draws: 1
+  gen_batch: 4
+  max_new_tokens: 15

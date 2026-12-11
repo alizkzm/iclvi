@@ -1,0 +1,25 @@
+# Pilot: every step end to end at small scale (one small model, an image task and its text version).
+seed: 0
+device: auto
+out_dir: results/pilot
+data_dir: data/VL-ICL
+tasks: [operator_induction, operator_induction_text]
+models:
+  - {name: Qwen/Qwen2-VL-2B-Instruct, family: qwen2_vl, max_pixels: 200704}
+image_size: 384
+dtype: bfloat16
+max_context: 16384
+query_batch: 4
+
+pairing:
+  n_grid: [1, 2]
+  n_grid_by_task: {open_mi: [1, 2], matching_mi: [1, 2]}
+  K: 4
+  m: 16
+  top_tokens: 20
+
+validation:
+  query_max: 30
+  draws: 1
+  gen_batch: 4
+  max_new_tokens: 15

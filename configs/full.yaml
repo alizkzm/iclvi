@@ -1,0 +1,31 @@
+# Full: the models, tasks and settings of the paper.
+seed: 0
+device: auto
+out_dir: results/full
+data_dir: data/VL-ICL
+tasks: [open_mi, matching_mi, clevr, operator_induction, operator_induction_interleaved, textocr,
+        operator_induction_text, operator_induction_interleaved_text, clevr_text]
+models:
+  - {name: HuggingFaceM4/idefics2-8b, family: idefics2}
+  - {name: TIGER-Lab/Mantis-8B-Idefics2, family: idefics2}
+  - {name: llava-hf/llava-onevision-qwen2-0.5b-ov-hf, family: llava_onevision}
+  - {name: Qwen/Qwen2-VL-7B-Instruct, family: qwen2_vl, max_pixels: 200704}
+  - {name: Qwen/Qwen2.5-VL-7B-Instruct, family: qwen2_vl, max_pixels: 200704}
+  - {name: llava-hf/llava-onevision-qwen2-7b-ov-hf, family: llava_onevision, query_batch: 1, gen_batch: 1}
+image_size: 384
+dtype: bfloat16
+max_context: 32768
+query_batch: 2
+
+pairing:
+  n_grid: [1, 2, 4, 8]
+  n_grid_by_task: {open_mi: [1, 2], matching_mi: [1, 2, 4]}
+  K: 10
+  m: 50
+  top_tokens: 20
+
+validation:
+  query_max: 200
+  draws: 2
+  gen_batch: 4
+  max_new_tokens: 15
